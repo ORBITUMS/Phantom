@@ -1,0 +1,258 @@
+/* === BLACK FROSTED GLASS THEME === */
+html.phantom-enabled,
+html.phantom-enabled.night {
+  --primary-color: #ffffff !important;
+  --dark-primary-color: #d4d4d8 !important;
+  --light-primary-color: rgba(255, 255, 255, 0.1) !important;
+  --light-filled-primary-color: #e4e4e7 !important;
+  --primary-text-color: #f4f4f5 !important;
+}
+
+html.phantom-enabled.night {
+  --surface-color: rgba(14, 14, 17, 0.82) !important;
+  --background-color-true: #060608 !important;
+  --secondary-color: #a1a1aa !important;
+  --secondary-text-color: #a1a1aa !important;
+  --border-color: rgba(255, 255, 255, 0.1) !important;
+  --light-secondary-text-color: rgba(255, 255, 255, 0.08) !important;
+  --message-out-background-color: rgba(255, 255, 255, 0.13) !important;
+  --message-out-primary-color: #ffffff !important;
+  --message-highlighting-color: rgba(255, 255, 255, 0.15) !important;
+  --badge-background-color: rgba(255, 255, 255, 0.2) !important;
+  --unread-background-color: #ffffff !important;
+  --chatlist-status-color: #e4e4e7 !important;
+}
+
+/* Глубокий чёрный фон чатов */
+html.phantom-enabled #column-center .chat-background {
+  background-color: #050507 !important;
+  filter: grayscale(1) brightness(0.45) contrast(1.2);
+}
+
+/* Матовое стекло для левой панели и шапки чата */
+html.phantom-enabled #column-left,
+html.phantom-enabled .sidebar-header,
+html.phantom-enabled .chat-info-container,
+html.phantom-enabled .topbar {
+  background: rgba(12, 12, 15, 0.78) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* Подсветка активного чата */
+html.phantom-enabled .chatlist-chat.active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+}
+
+/* Чёрный текст на активной вкладке папок (All и т.д.) */
+html.phantom-enabled .menu-horizontal-div-item.active,
+html.phantom-enabled
+  .menu-horizontal-div-item.active
+  .menu-horizontal-div-item-span,
+html.phantom-enabled .menu-horizontal-div-item.active span {
+  color: #09090b !important;
+  font-weight: 600 !important;
+}
+
+/* Чёрный шрифт на белых счётчиках непрочитанных */
+html.phantom-enabled .dialog-subtitle-badge:not(.is-muted),
+html.phantom-enabled .badge.primary,
+html.phantom-enabled .chatlist-chat .badge:not(.is-muted),
+html.phantom-enabled .menu-horizontal-div-item .badge {
+  color: #09090b !important;
+  font-weight: 700 !important;
+}
+
+/* Матовые стеклянные пузыри исходящих сообщений */
+html.phantom-enabled .bubble.is-out .bubble-content {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Матовая стеклянная панель ввода снизу */
+html.phantom-enabled .chat-input-container .rows-wrapper,
+html.phantom-enabled .chat-input-container .new-message-wrapper,
+html.phantom-enabled .chat-input-wrapper {
+  background: rgba(16, 16, 20, 0.78) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html.phantom-enabled .chat-input-container .btn-send,
+html.phantom-enabled .chat-input-container .btn-record-audio {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+html.phantom-enabled .chat-input-container .input-message-input {
+  color: #f4f4f5 !important;
+}
+
+/* Скрываем баннер уведомлений */
+html.phantom-enabled .notifications-banner,
+html.phantom-enabled .chatlist-top-notification {
+  display: none !important;
+}
+/* Сдвигаем центральную колонку под панель Phantom и фиксируем высоту */
+html.phantom-enabled #column-center {
+  margin-top: 90px !important;
+  padding-top: 0 !important;
+  height: calc(100vh - 90px) !important;
+  max-height: calc(100vh - 90px) !important;
+  --vh: calc((100vh - 90px) / 100) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+html.phantom-enabled #column-center .chats-container,
+html.phantom-enabled #column-center .chat,
+html.phantom-enabled #column-center .tabs-tab {
+  top: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Не даём истории сообщений выталкивать поле ввода за нижний край */
+html.phantom-enabled #column-center .bubbles {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+}
+
+/* Поднимаем строку ввода над нижним краем окна */
+html.phantom-enabled #column-center .chat-input {
+  bottom: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Подмена надписи вместо Message, если Web K рисует её через ::before */
+html.phantom-enabled.phantom-custom-placeholder
+  .input-message-input.is-empty::before,
+html.phantom-enabled.phantom-custom-placeholder
+  .input-message-input:empty::before {
+  content: var(--phantom-placeholder) !important;
+}
+
+/* === ФИЛЬТРАЦИЯ И СКРЫТЫЙ РЕЖИМ === */
+html.phantom-enabled .phantom-hidden-chat {
+  display: none !important;
+}
+
+/* Когда активен наш стабильный список Phantom — полностью прячем родной список чатов */
+html.phantom-enabled.phantom-custom-list-active #column-left #folders-container,
+html.phantom-enabled.phantom-custom-list-active #column-left .chatlist,
+html.phantom-enabled.phantom-custom-list-active #column-left .chatlist-parts,
+html.phantom-enabled.phantom-custom-list-active #column-left .chatlist-chat {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.phantom-enabled.phantom-stealth-active #folders-tabs,
+html.phantom-enabled.phantom-stealth-active .folders-tabs-scrollable,
+html.phantom-enabled.phantom-stealth-active .menu-horizontal-scrollable,
+html.phantom-enabled.phantom-stealth-active .archived-chats-container,
+html.phantom-enabled.phantom-stealth-active .chatlist-chat[data-peer-id="-1"],
+html.phantom-enabled.phantom-stealth-active .chatlist-archive,
+html.phantom-enabled.phantom-stealth-active #stories-list,
+html.phantom-enabled.phantom-stealth-active #new-menu,
+html.phantom-enabled.phantom-stealth-active #column-left .btn-circle.btn-corner,
+html.phantom-enabled.phantom-stealth-active .chatlist-new-btn {
+  display: none !important;
+}
+
+html.phantom-enabled.phantom-stealth-hide-chat #column-center .chat {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* === PRIVACY BLUR (ALT + B) === */
+html.phantom-enabled.phantom-blur-active .bubble-content,
+html.phantom-enabled.phantom-blur-active .chatlist-chat .peer-title,
+html.phantom-enabled.phantom-blur-active .chatlist-chat .dialog-subtitle,
+html.phantom-enabled.phantom-blur-active .chatlist-chat .avatar,
+html.phantom-enabled.phantom-blur-active .chat-info .peer-title,
+html.phantom-enabled.phantom-blur-active .chat-info .avatar {
+  filter: blur(8px) !important;
+  transition: filter 0.18s ease !important;
+}
+
+html.phantom-enabled.phantom-blur-active .bubble:hover .bubble-content,
+html.phantom-enabled.phantom-blur-active .chatlist-chat:hover .peer-title,
+html.phantom-enabled.phantom-blur-active .chatlist-chat:hover .dialog-subtitle,
+html.phantom-enabled.phantom-blur-active .chatlist-chat:hover .avatar,
+html.phantom-enabled.phantom-blur-active .chat-info:hover .peer-title,
+html.phantom-enabled.phantom-blur-active .chat-info:hover .avatar {
+  filter: blur(0px) !important;
+}
+
+/* Блюр закреплённых сообщений в режиме лупы */
+html.phantom-enabled.phantom-blur-active
+  .pinned-container
+  .pinned-message-title,
+html.phantom-enabled.phantom-blur-active
+  .pinned-container
+  .pinned-message-subtitle,
+html.phantom-enabled.phantom-blur-active
+  .pinned-container
+  .pinned-message-media,
+html.phantom-enabled.phantom-blur-active
+  .pinned-message
+  .pinned-message-subtitle {
+  filter: blur(7px) !important;
+  transition: filter 0.18s ease !important;
+}
+
+html.phantom-enabled.phantom-blur-active
+  .pinned-container:hover
+  .pinned-message-title,
+html.phantom-enabled.phantom-blur-active
+  .pinned-container:hover
+  .pinned-message-subtitle,
+html.phantom-enabled.phantom-blur-active
+  .pinned-container:hover
+  .pinned-message-media,
+html.phantom-enabled.phantom-blur-active
+  .pinned-message:hover
+  .pinned-message-subtitle {
+  filter: blur(0px) !important;
+}
+
+/* Полностью прячем истории в скрытом режиме и внутри ваших папок */
+html.phantom-enabled.phantom-stealth-active .stories-list,
+html.phantom-enabled.phantom-stealth-active .stories-container,
+html.phantom-enabled.phantom-stealth-active .stories-wrapper,
+html.phantom-enabled.phantom-stealth-active .chatlist-top-stories,
+html.phantom-enabled.phantom-custom-list-active .stories-list,
+html.phantom-enabled.phantom-custom-list-active .stories-container,
+html.phantom-enabled.phantom-custom-list-active .stories-wrapper,
+html.phantom-enabled.phantom-custom-list-active .chatlist-top-stories {
+  display: none !important;
+}
+
+/* В обычном режиме с включённой лупой — блюрим истории (при наведении чётко) */
+html.phantom-enabled.phantom-blur-active .stories-list,
+html.phantom-enabled.phantom-blur-active .stories-container,
+html.phantom-enabled.phantom-blur-active .chatlist-top-stories {
+  filter: blur(8px) !important;
+  transition: filter 0.18s ease !important;
+}
+html.phantom-enabled.phantom-blur-active .stories-list:hover,
+html.phantom-enabled.phantom-blur-active .stories-container:hover,
+html.phantom-enabled.phantom-blur-active .chatlist-top-stories:hover {
+  filter: blur(0px) !important;
+}
+/* === СКРЫТИЕ ВСЕХ РЕАКЦИЙ === */
+html.phantom-enabled.phantom-hide-reactions reactions-element,
+html.phantom-enabled.phantom-hide-reactions .reactions-element,
+html.phantom-enabled.phantom-hide-reactions .reactions,
+html.phantom-enabled.phantom-hide-reactions .reaction-element,
+html.phantom-enabled.phantom-hide-reactions .quick-reaction,
+html.phantom-enabled.phantom-hide-reactions .dialog-subtitle-badge-reaction {
+  display: none !important;
+}
