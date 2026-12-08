@@ -1,1 +1,8 @@
-/noir-glass-tg.zip
+# Архивы и сборки расширения
+*.zip
+*.xpi
+
+# Системные файлы и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
