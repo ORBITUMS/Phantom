@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Noir Glass TG</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+          system-ui, sans-serif;
+      }
+      html,
+      body {
+        background: #0a0a0c;
+        color: #f4f4f5;
+        overflow: hidden;
+        color-scheme: dark;
+      }
+      body {
+        width: 284px;
+        user-select: none;
+      }
+      html.tab-mode,
+      html.tab-mode body {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #050507;
+      }
+      .shell {
+        width: 284px;
+        background: #0a0a0c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      html.tab-mode .shell {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      }
+      .mac-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+      .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: filter 0.15s;
+      }
+      .dot:hover {
+        filter: brightness(1.2);
+      }
+      .dot.red {
+        background: #ff5f57;
+      }
+      .title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #e4e4e7;
+        letter-spacing: 0.4px;
+      }
+      .content {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 11px;
+        padding: 10px 12px;
+      }
+      .label {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .sub {
+        font-size: 11px;
+        color: #a1a1aa;
+        margin-top: 2px;
+      }
+      .switch {
+        position: relative;
+        width: 42px;
+        height: 24px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        transition: 0.2s;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        left: 3px;
+        top: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: 0.2s;
+      }
+      input:checked + .slider {
+        background: #ffffff;
+      }
+      input:checked + .slider::before {
+        transform: translateX(18px);
+        background: #09090b;
+      }
+      .io-row {
+        display: flex;
+        gap: 8px;
+      }
+      .io-btn {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.06);
+        color: #f4f4f5;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .io-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .row-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 11px;
+        padding: 10px 12px;
+      }
+      .ph-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        color: #f4f4f5;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        padding: 6px 9px;
+        font-size: 12px;
+        outline: none;
+        user-select: text;
+      }
+      .ph-input:focus {
+        border-color: rgba(255, 255, 255, 0.45);
+      }
+      .danger-btn {
+        width: 100%;
+        background: rgba(255, 69, 58, 0.1);
+        color: #ff6961;
+        border: 1px solid rgba(255, 69, 58, 0.28);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .danger-btn:hover {
+        background: rgba(255, 69, 58, 0.2);
+        border-color: rgba(255, 69, 58, 0.5);
+      }
+      .danger-btn.confirm {
+        background: #ff453a;
+        color: #ffffff;
+        border-color: #ff453a;
+        font-weight: 600;
+      }
+      .status {
+        text-align: center;
+        font-size: 11px;
+        color: #a1a1aa;
+        min-height: 14px;
+      }
+      .footer {
+        text-align: center;
+        font-size: 11px;
+        color: #71717a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="mac-titlebar">
+        <div class="dots">
+          <div class="dot red" id="btn-close" title="Закрыть"></div>
+        </div>
+        <div class="title">NOIR GLASS TG</div>
+        <div style="width: 11px"></div>
+      </div>
+
+      <div class="content">
+        <div class="row">
+          <div>
+            <div class="label">Noir Glass активен</div>
+            <div class="sub">Чёрное стекло и функции</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="label">Скрытый режим</div>
+            <div class="sub">Горячая клавиша Alt + H</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-stealth" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="io-row">
+          <button class="io-btn" id="btn-export">Экспорт JSON</button>
+          <button class="io-btn" id="btn-import">Импорт JSON</button>
+          <input
+            type="file"
+            id="import-file"
+            accept=".json,application/json"
+            style="display: none"
+          />
+        </div>
+
+        <div class="row-col">
+          <div class="label">Надпись вместо Message</div>
+          <input
+            type="text"
+            id="input-placeholder"
+            class="ph-input"
+            placeholder="Пусто = стандарт (Message)"
+          />
+        </div>
+
+        <button class="danger-btn" id="btn-reset">Удалить все данные</button>
+        <div class="status" id="status-msg"></div>
+        <div class="footer">Noir Glass TG v0.8.2 • Black Glass</div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

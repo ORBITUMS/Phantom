@@ -1,9 +1,25 @@
 {
   "manifest_version": 3,
   "name": "Noir Glass TG",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Dark Frosted Glass UI, Quick Contacts, Local Folders, Privacy Blur & Templates for Telegram Web K",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.telegram.org/k/*"
+      ],
+      "css": [
+        "styles/theme.css"
+      ],
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
   "icons": {
     "48": "icons/eye.svg",
     "96": "icons/eye.svg"
@@ -17,16 +33,10 @@
     "gecko": {
       "id": "noir-glass-tg-webk@local",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
-  },
-  "content_scripts": [
-    {
-      "matches": ["https://web.telegram.org/k/*"],
-      "css": ["styles/theme.css"],
-      "js": ["scripts/content.js"],
-      "run_at": "document_start"
-    }
-  ]
+  }
 }
