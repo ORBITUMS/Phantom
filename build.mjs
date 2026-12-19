@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const isWatch = process.argv.includes("--watch");
-const VERSION = "0.9.0";
+const VERSION = "4.0.0";
 
 const BASE_MANIFEST = {
   manifest_version: 3,
